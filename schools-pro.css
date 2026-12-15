@@ -1,0 +1,192 @@
+/* Malaysian Schools Directory — Professional dashboard theme
+   Load this stylesheet AFTER the original inline <style>.
+   No HTML, data-source, or JavaScript changes required. */
+
+:root {
+  color-scheme: light;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #dce4ee;
+  --border-soft: #edf1f6;
+  --text: #17263b;
+  --text-2: #40536b;
+  --muted: #64748b;
+  --accent: #175bc7;
+  --accent-soft: #dceaff;
+  --accent-bg: #edf5ff;
+  --hover: #f3f7fc;
+  --radius: 10px;
+  --shadow: 0 12px 42px rgba(15, 35, 64, .14);
+  --navy: #112c4e;
+  --font: Inter, "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+}
+body { font-size: 13px; background: var(--bg); }
+.app { isolation: isolate; }
+.app > header {
+  padding: 18px 28px;
+  gap: 14px;
+  background: var(--navy);
+  color: white;
+  border-bottom: 1px solid #234467;
+}
+.brand { min-width: 0; padding-left: 13px; border-left: 4px solid #67a7ff; }
+.brand h1 { font-size: 20px; font-weight: 750; letter-spacing: -.035em; line-height: 1.25; }
+.brand p { color: #b8cce4; margin-top: 4px; font-size: 12px; }
+.app > header .search { max-width: 460px; }
+.app > header .search input {
+  height: 42px;
+  border: 1px solid #45617e;
+  border-radius: 8px;
+  background: #203f61;
+  color: #fff;
+  padding-left: 36px;
+}
+.app > header .search input::placeholder { color: #c0d0e1; }
+.app > header .search svg { color: #b8cce4; left: 13px; }
+.app > header .search input:focus { background: #294b70; border-color: #8abaff; box-shadow: 0 0 0 3px #315c89; }
+.app > header .search .clear { color: #fff; }
+.btn { height: 40px; border-radius: 8px; padding: 0 14px; gap: 8px; font-weight: 600; justify-content: center; transition: background-color .15s, border-color .15s; }
+.btn:hover { background: #f3f7fc; border-color: #b7c7dc; }
+.btn-primary { color: white; background: var(--accent); border-color: var(--accent); }
+.btn-primary:hover { background: #124aa4; border-color: #124aa4; }
+.app > header .btn:not(.btn-primary) { color: #fff; border-color: #45617e; background: #203f61; }
+.app > header .btn:not(.btn-primary):hover { background: #315579; }
+.app > header .btn-primary { background: #2467d2; border-color: #4b89e8; }
+.app > header .btn-primary:hover { background: #1a55b5; }
+.app > header :focus-visible { outline-color: #a5ccff; }
+.tabs { min-height: 59px; padding: 8px 28px; gap: 6px; align-items: center; background: #fff; box-shadow: 0 2px 5px #18314f08; }
+.tab { min-height: 40px; border-radius: 8px; padding: 0 15px; color: #52667e; font-weight: 600; }
+.tab:hover { background: var(--hover); }
+.tab[aria-selected="true"] { background: #e9f2ff; color: #144d9f; }
+.tab[aria-selected="true"]::after { display: none; }
+.tab .count { background: #eef2f7; border: 0; padding: 2px 7px; color: #50647d; }
+.tab[aria-selected="true"] .count { background: #d5e6ff; color: #144d9f; }
+.body { grid-template-columns: 260px minmax(0, 1fr); gap: 18px; padding: 18px 24px 20px; }
+aside { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 5px #18314f06; }
+.facet-head { padding: 18px 16px 12px; gap: 10px; }
+.facet-head .label { color: var(--navy); font-size: 13px; text-transform: none; letter-spacing: 0; font-weight: 700; }
+.facet-head input, .facet-head select { border-radius: 8px; background: #f8fafc; height: 36px; }
+.facet-list { padding: 7px 8px 14px; }
+.facet-list button { min-height: 45px; padding: 9px 10px; border-left: 3px solid transparent; border-radius: 7px; gap: 6px 8px; }
+.facet-list button[aria-pressed="true"] { border-radius: 7px; background: #eaf2ff; color: #154ca0; font-weight: 650; }
+.facet-list .n { font-size: 11px; color: #52677f; padding: 2px 6px; background: #edf1f6; border-radius: 5px; }
+.facet-list button[aria-pressed="true"] .n { background: #d8e7ff; color: #154ca0; }
+.facet-list .bar { height: 3px; background: #e7edf5; }
+.facet-list .bar i { background: #84afe9; }
+main { gap: 14px; }
+.toolbar { padding: 0; border: 0; background: transparent; min-height: 38px; }
+.chips .hint { font-size: 12px; }
+.chip { border-radius: 7px; height: 30px; background: #eaf2ff; border-color: #ccddf7; color: #194d91; }
+.linkbtn { font-weight: 600; }
+.seg { border-radius: 9px; padding: 3px; box-shadow: 0 1px 2px #18314f08; }
+.seg button { height: 32px; padding: 0 16px; border-radius: 6px; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: white; box-shadow: none; }
+.stats { gap: 12px; border: 0; background: transparent; }
+.stat { border: 1px solid var(--border); border-radius: 11px; padding: 16px 18px; min-width: 0; box-shadow: 0 2px 4px #18314f05; }
+.stat .label { color: #60738c; font-size: 11px; font-weight: 650; letter-spacing: .045em; }
+.stat .v { margin-top: 4px; font-size: clamp(19px, 2vw, 28px); line-height: 1.35; letter-spacing: -.045em; font-weight: 750; color: var(--navy); overflow-wrap: anywhere; }
+.stat:first-child { border-top: 3px solid #3479e7; padding-top: 14px; }
+.stat:nth-child(2) { border-top: 3px solid #149e85; padding-top: 14px; }
+.stat:nth-child(3) { border-top: 3px solid #8a68c9; padding-top: 14px; }
+.stat:nth-child(4) { border-top: 3px solid #e2a03d; padding-top: 14px; }
+.scroll { border: 1px solid var(--border); border-radius: 11px; box-shadow: 0 2px 5px #18314f06; scrollbar-color: #bdc9d8 #f5f8fc; }
+table { min-width: 1060px; }
+th, td { height: 46px; padding: 0 14px; }
+thead th { height: 43px; background: #f2f6fb; color: #52667d; font-size: 11px; border-bottom: 1px solid #dbe4ef; }
+thead .sticky { background: #f2f6fb; }
+thead th button { min-height: 43px; }
+thead th[aria-sort] { color: #175bc7; }
+tbody tr:hover td { background: #f0f6ff; }
+tbody tr.sel td { background: #e6f0ff; }
+tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+td.name { font-weight: 650; max-width: 330px; color: #183b66; }
+td.code { color: #536981; }
+td.num { font-weight: 550; }
+.tag { font-weight: 650; padding: 4px 8px; border-radius: 5px; background: #edf1f6; color: #3c536d; }
+.tag.Rendah { background: #e0f5ed; color: #12654d; }
+.tag.Menengah { background: #e3efff; color: #174d9b; }
+tfoot td, tfoot td.sticky { background: #edf3fa; color: #1b385b; height: 44px; }
+.summary table { min-width: 850px; }
+.pager { padding: 8px 2px 0; border: 0; background: transparent; gap: 14px; }
+.pager select, .pager .nav button { height: 36px; border-radius: 7px; }
+.pager .nav button { width: 38px; font-size: 19px; line-height: 1; }
+.pager .nav button:not(:disabled):hover { border-color: #87abe0; color: var(--accent); background: var(--accent-bg); }
+.state { padding: 64px 22px; }
+.state h2 { font-size: 18px; font-weight: 700; }
+.drawer { width: min(510px, 100vw); border-left: 1px solid var(--border); }
+.drawer header { background: var(--navy); color: white; padding: 22px 24px; border: 0; }
+.drawer h2 { font-size: 18px; line-height: 1.4; }
+.drawer .sub { color: #becfe3; }
+.drawer .x { background: #203f61; color: white; border-color: #45617e; border-radius: 8px; }
+.drawer header :focus-visible { outline-color: #a5ccff; }
+.drawer .content { padding: 22px 24px 28px; }
+.drawer dl { grid-template-columns: 105px minmax(0, 1fr); gap: 14px; }
+.drawer .kpis { gap: 10px; margin-bottom: 24px; }
+.drawer .kpi { background: #f6f9fd; padding: 12px; border-radius: 8px; min-width: 0; }
+.drawer .kpi .v { margin-top: 4px; color: var(--navy); font-size: 22px; overflow-wrap: anywhere; }
+.field input { border-radius: 8px; height: 42px; }
+.field label { font-weight: 600; }
+.form-actions { bottom: -28px; padding-bottom: 8px; }
+.toast { background: #122b4b; }
+.toast.error { background: #7f1d1d; }
+.sk { background: linear-gradient(90deg,#edf2f8 25%,#e2eaf3 37%,#edf2f8 63%); background-size: 400% 100%; }
+
+/* Compact laptop screens */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .body { grid-template-columns: 228px minmax(0,1fr); padding: 14px; gap: 14px; }
+  .app > header { padding: 16px 18px; }
+  .tabs { padding-inline: 18px; }
+  .stat { padding-inline: 12px; }
+  .stat .label { font-size: 10px; }
+}
+
+/* Tablet and mobile: same existing filter drawer and horizontal table behavior */
+@media (max-width: 860px) {
+  .app > header { padding: 15px 16px; gap: 12px; }
+  .brand h1 { font-size: 18px; }
+  .brand { margin-right: auto; }
+  .app > header .search { max-width: none; flex-basis: 100%; order: 3; }
+  .tabs { padding: 7px 12px; min-height: 54px; }
+  .tab { padding: 0 12px; }
+  .body { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); padding: 12px; gap: 12px; }
+  aside { max-height: min(36vh, 290px); }
+  .facet-toggle { min-height: 46px; color: var(--navy); font-weight: 650; }
+  .facet-head { padding: 10px 14px; }
+  main { gap: 10px; }
+  .toolbar { min-height: 32px; }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .stat { padding: 9px 12px; }
+  .stat:first-child,.stat:nth-child(2),.stat:nth-child(3),.stat:nth-child(4) { padding-top: 7px; }
+  .stat .label { font-size: 10px; }
+  .stat .v { font-size: 21px; margin-top: 2px; }
+  th, td { padding: 0 11px; height: 42px; }
+  td.name { max-width: 190px; }
+  .pager { gap: 8px; padding: 0; }
+  .pager .nav button { width: 44px; height: 44px; }
+}
+@media (max-width: 520px) {
+  .app > header { padding: 11px 12px; gap: 8px; }
+  .brand { flex: 1 1 130px; }
+  .brand h1 { font-size: 16px; }
+  .brand p { font-size: 11px; }
+  .app > header .btn { padding: 0 8px; min-width: 40px; height: 40px; }
+  .app > header .btn .lbl { display: none; }
+  .body { padding: 9px; gap: 9px; }
+  .toolbar .chips { flex-basis: 100%; min-height: 22px; }
+  .toolbar .chips:has(.hint) { flex-basis: 100%; }
+  .seg { margin-left: auto; }
+  .seg button { height: 29px; padding: 0 12px; }
+  .drawer header,.drawer .content { padding-inline: 16px; }
+  .drawer .kpi .v { font-size: 19px; }
+  .drawer dl { grid-template-columns: 92px minmax(0,1fr); gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Keep records reachable even on short mobile screens or landscape phones. */
+@media (max-width: 860px) and (max-height: 740px) {
+  .app { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .body { min-height: 0; grid-template-rows: auto 1fr; }
+  .scroll { min-height: 280px; max-height: 60vh; }
+}
