@@ -2,7 +2,11 @@
 
 A website that lists every school in Malaysia (10,230 schools) and lets you browse them by state, type, level, PPD and town.
 
-## Put it online with GitHub Pages
+## Live site
+
+https://sekolah.suresh.app, hosted on Vercel. Every push to `main` deploys automatically. `vercel.json` serves the folder as a plain static site (no build step) and sets cache and security headers.
+
+## Put it online with GitHub Pages instead
 
 1. Push this repository to GitHub.
 2. In the repository, open **Settings → Pages**.
