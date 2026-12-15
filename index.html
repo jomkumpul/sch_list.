@@ -398,7 +398,7 @@
     rebuild();
     readHash();
     var upd = DATA.stamp ? new Date(DATA.stamp) : null;
-    $("subtitle").textContent = nf.format(S.all.length) + " schools · KPM data via ekoko.my" + (upd && !isNaN(upd) ? " · updated " + upd.toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" }) : "");
+    $("subtitle").textContent = nf.format(S.all.length) + " schools · KPM data" + (upd && !isNaN(upd) ? " · updated " + upd.toLocaleDateString("en-MY", { day: "numeric", month: "short", year: "numeric" }) : "");
     $("exportBtn").disabled = false;
     $("addBtn").disabled = false;
     if (!bound) { bind(); bound = true; }
